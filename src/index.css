@@ -1,0 +1,238 @@
+@import '@fontsource/dela-gothic-one';
+@import '@fontsource/zen-kaku-gothic-new/400.css';
+@import '@fontsource/zen-kaku-gothic-new/500.css';
+@import '@fontsource/zen-kaku-gothic-new/700.css';
+@import "tailwindcss";
+
+:root {
+  --cor-hero: #E5322B;
+  --cor-papel: #F7EEDB;
+  --cor-tinta: #16181B;
+  --cor-fria: #1E3A8A;
+  --cor-quente: #FF8A5C;
+  --cor-acento: #A8C83A;
+  --cor-destaque: #FFE14A;
+  --font-display: 'Dela Gothic One', 'Zen Kaku Gothic New', sans-serif;
+  --font-body: 'Zen Kaku Gothic New', system-ui, sans-serif;
+}
+
+[data-tema='matcha'] {
+  --cor-hero: #2D6A4F;
+  --cor-papel: #F6F3E7;
+  --cor-tinta: #151B16;
+  --cor-fria: #1F3A2C;
+  --cor-quente: #E76F51;
+  --cor-acento: #D9ED47;
+  --cor-destaque: #FFE14A;
+}
+
+[data-tema='rosa'] {
+  --cor-hero: #D9386A;
+  --cor-papel: #FFF2EC;
+  --cor-tinta: #1D1221;
+  --cor-fria: #3D1E42;
+  --cor-quente: #FF9E7D;
+  --cor-acento: #7EE081;
+  --cor-destaque: #FFE14A;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+  color: var(--cor-tinta);
+  background-color: var(--cor-fria);
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--cor-hero);
+  color: var(--cor-papel);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.sombra-dura {
+  text-shadow: 0.055em 0.055em 0 var(--cor-tinta);
+}
+
+.sombra-dura-papel {
+  text-shadow: 0.055em 0.055em 0 var(--cor-papel);
+}
+
+/* Focus ring wasabi on keyboard navigation */
+:focus-visible {
+  outline: 3px solid var(--cor-acento);
+  outline-offset: 3px;
+}
+
+/* Pill buttons with 2.5px border and 5px hard shadow */
+.shari-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 2.5px solid var(--cor-tinta);
+  box-shadow: 0 5px 0 var(--cor-tinta);
+  font-family: var(--font-body);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.shari-pill-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--cor-tinta);
+}
+
+@media (hover: hover) {
+  .shari-pill-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--cor-tinta);
+  }
+  .shari-pill-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--cor-tinta);
+  }
+}
+
+.shari-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2.5px solid var(--cor-tinta);
+  box-shadow: 0 4px 0 var(--cor-tinta);
+  background-color: var(--cor-papel);
+  color: var(--cor-tinta);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .shari-nav-pill:hover {
+    transform: rotate(0deg) scale(1.06) translateY(-1px) !important;
+    box-shadow: 0 6px 0 var(--cor-tinta);
+  }
+}
+
+/* Marquee animation */
+@keyframes shari-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes shari-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: shari-marquee-left 28s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: shari-marquee-right 30s linear infinite;
+}
+
+/* Rotating wasabi seal */
+@keyframes shari-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.seal-spin {
+  animation: shari-spin-slow 18s linear infinite;
+}
+
+/* Pulsing open-hours indicator */
+@keyframes shari-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.55;
+  }
+}
+
+.shari-dot-pulse {
+  animation: shari-pulse 1.8s ease-in-out infinite;
+}
+
+/* Poster card styling */
+.shari-card {
+  border-radius: 22px;
+  border: 6px solid var(--cor-papel);
+  box-shadow: 0 12px 0 rgba(22, 24, 27, 0.32);
+}
+
+/* Serrated receipt bottom edge */
+.comanda-zigzag {
+  background-image: linear-gradient(135deg, var(--cor-papel) 50%, transparent 50%),
+    linear-gradient(225deg, var(--cor-papel) 50%, transparent 50%);
+  background-position: top left;
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+  height: 16px;
+}
+
+/* Dotted leader line inside comanda */
+.comanda-linha {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.comanda-pontos {
+  flex: 1;
+  border-bottom: 2px dotted rgba(22, 24, 27, 0.35);
+  transform: translateY(-3px);
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-left,
+  .marquee-track-right,
+  .seal-spin,
+  .shari-dot-pulse {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Shari — Sushi, Balcão e Rodízio",
+  "description": "Landing page cartaz pop do restaurante japonês Shari na Liberdade, São Paulo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
